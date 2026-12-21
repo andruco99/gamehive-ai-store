@@ -1,0 +1,60 @@
+[
+  {
+    "id": 1,
+    "title": "Audífonos inalámbricos WH-1000XM5",
+    "description": "Experimenta el máximo nivel de diseño tecnológico. El producto Audífonos inalámbricos WH-1000XM5 combina utilidad de vanguardia con la artesanía premium de Sony. Diseñado para la durabilidad, el rendimiento y la comodidad diaria en diversas tareas.",
+    "category": "Audio",
+    "brand": "Sony",
+    "price": 348,
+    "oldPrice": 399,
+    "rating": 4.8,
+    "stock": 15,
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500&auto=format&fit=crop&q=60",
+    "specs": {
+      "Tipo": "Supraaurales",
+      "Conexión": "Bluetooth 5.2",
+      "Duración de batería": "30 horas",
+      "Cancelación de ruido": "ANC líder del sector"
+    },
+    "reviews": [
+      {
+        "author": "Sarah T.",
+        "rating": 5,
+        "date": "2023-11-12",
+        "comment": "¡Producto absolutamente increíble! Superó mis expectativas."
+      },
+      {
+        "author": "Alex M.",
+        "rating": 4,
+        "date": "2023-11-28",
+        "comment": "Rendimiento sólido, aunque aún hay margen para pequeñas mejoras."
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "title": "AirPods Pro (2.ª generación)",
+    "description": "Experimenta el máximo nivel de diseño tecnológico. El producto AirPods Pro (2.ª generación) combina utilidad de vanguardia con la artesanía premium de Apple. Diseñado para la durabilidad, el rendimiento y la comodidad diaria.",
+    "category": "Audio",
+    "brand": "Apple",
+    "price": 229,
+    "oldPrice": 249,
+    "rating": 4.7,
+    "stock": 24,
+    "image": "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?w=500&auto=format&fit=crop&q=60",
+    "specs": {
+      "Tipo": "Intraurales",
+      "Conexión": "Bluetooth 5.3",
+      "Duración de batería": "6 horas (24 con estuche)",
+      "Resistencia al agua": "IPX4"
+    },
+    "reviews": [
+      {
+        "author": "David K.",
+        "rating": 5,
+        "date": "2023-12-05",
+        "comment": "¡La mejor compra que he hecho este año! Impecable."
+      }
+    ]
+  }
+]

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CommerceFlow | Ejecutor de pruebas unitarias</title>
+  <!-- Bootstrap 5.3.2 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      background-color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      padding: 2rem 0;
+    }
+    .test-card {
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: white;
+      margin-bottom: 1rem;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .test-pass {
+      border-left: 5px solid #10b981;
+    }
+    .test-fail {
+      border-left: 5px solid #ef4444;
+      background-color: #fef2f2;
+    }
+    .test-status {
+      font-weight: bold;
+    }
+    .status-pass {
+      color: #10b981;
+    }
+    .status-fail {
+      color: #ef4444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" style="max-width: 800px;">
+    
+    <header class="mb-5 text-center">
+      <i class="fa-solid fa-vials fa-3x text-primary mb-3"></i>
+      <h1 class="h2 fw-bold">Suite de pruebas de CommerceFlow</h1>
+      <p class="text-muted">Comprobaciones automatizadas de calidad para gestores de estado y cálculos matemáticos</p>
+    </header>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <h2 class="h5 mb-0">Ejecuciones de pruebas</h2>
+      <span class="badge bg-secondary-subtle text-secondary" id="total-badge">Ejecutando...</span>
+    </div>
+
+    <!-- Results list container -->
+    <div id="test-results-list"></div>
+
+    <div class="text-center mt-5">
+      <a href="../index.html" class="btn btn-sm btn-outline-secondary"><i class="fa-solid fa-angle-left me-1"></i> Volver al inicio</a>
+    </div>
+
+  </div>
+
+  <!-- Mock environment elements to prevent dependencies errors -->
+  <script>
+    // Mock UI Manager to suppress real alerts/toasts during tests
+    window.UiManager = {
+      showToast: function(msg, type) {
+        console.log(`[Mock UI Toast: ${type}] ${msg}`);
+      }
+    };
+    
+    // Clear localStorage to start with a fresh testing slate
+    localStorage.clear();
+    sessionStorage.clear();
+  </script>
+
+  <!-- Load Core scripts under test -->
+  <script src="../src/js/products.js"></script>
+  <script src="../src/js/ui.js"></script>
+  <script src="../src/js/cart.js"></script>
+  <script src="../src/js/wishlist.js"></script>
+  <script src="../src/js/auth.js"></script>
+  <script src="../src/js/checkout.js"></script>
+
+  <!-- Assertions script -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const resultsContainer = document.getElementById('test-results-list');
+      const tests = [];
+      let passedCount = 0;
+      let failedCount = 0;
+
+      // Assertions Helper library
+      function assert(condition, message) {
+        if (!condition) {
+          throw new Error(message || "La aserción falló");
+        }
+      }
+
+      function test(name, fn) {
+        tests.push({ name, fn });
+      }
+
+      // ----------------------------------------------------
+      // DEFINING TESTS
+      // ----------------------------------------------------
+
+      test("ProductsEngine: Obtener producto por ID devuelve el contexto correcto", () => {
+        const p = window.ProductEngine.getProductById(1);
+        assert(p !== undefined, "El producto con ID 1 debe existir");
+        assert(p.title.includes("WH-1000XM5"), "El título del producto 1 debe coincidir con los audífonos Sony");
+        assert(p.category === "Audio", "La categoría del producto 1 debe ser Audio");
+      });
+
+      test("ProductsEngine: La búsqueda filtra los artículos correctamente", () => {
+        const results = window.ProductEngine.queryProducts({ search: "iPhone" });
+        assert(results.length > 0, "Debe encontrar productos que coincidan con 'iPhone'");
+        assert(results.every(p => p.title.includes("iPhone")), "Todos los resultados deben tener iPhone en el título");
+      });
+
+      test("ProductsEngine: Los filtros de categoría aíslan los productos", () => {
+        const results = window.ProductEngine.queryProducts({ category: "Laptops" });
+        assert(results.length > 0, "La categoría Laptops debe devolver artículos");
+        assert(results.every(p => p.category === "Laptops"), "Todos los artículos deben ser Laptops");
+      });
+
+      test("CartManager: Los cálculos y totales son correctos sin descuentos", () => {
+        window.CartManager.clearCart();
+        // Add ID 1 ($348)
+        window.CartManager.addItem(1, 1);
+        
+        const totals = window.CartManager.getTotals();
+        assert(totals.subtotal === 348, `El subtotal debe ser 348, se obtuvo ${totals.subtotal}`);
+        assert(totals.shipping === 0, "Un subtotal > 150 debe calificar para envío gratis");
+        // Tax = 348 * 0.1 = 34.8
+        assert(totals.tax === 34.8, `El impuesto debe ser 34.8, se obtuvo ${totals.tax}`);
+        // Total = 348 + 34.8 = 382.8
+        assert(totals.total === 382.8, `El total debe ser 382.8, se obtuvo ${totals.total}`);
+      });
+
+      test("CartManager: La promoción SAVE10 aplica un 10% de descuento", () => {
+        window.CartManager.clearCart();
+        // Add ID 2 ($229)
+        window.CartManager.addItem(2, 1);
+        
+        // Totals with coupon
+        const totals = window.CartManager.getTotals("SAVE10");
+        assert(totals.subtotal === 229, "El subtotal debe ser 229");
+        assert(totals.discount === 22.9, `El descuento debe ser el 10% de 229 (22.9), se obtuvo ${totals.discount}`);
+        // Shipping is 0 (229 > 150)
+        // Tax is 22.9
+        // Total = 229 + 0 + 22.9 - 22.9 = 229
+        assert(totals.total === 229, `El total debe ser 229, se obtuvo ${totals.total}`);
+      });
+
+      test("CartManager: La actualización de cantidad respeta el límite de stock", () => {
+        window.CartManager.clearCart();
+        // Add ID 1
+        window.CartManager.addItem(1, 1);
+        const item = window.CartManager.getCart()[0];
+        
+        // Try updating to 999 items (exceeds stock)
+        const updated = window.CartManager.updateQuantity(1, 999);
+        assert(updated === false, "Una actualización de cantidad que supera el stock debe devolver false");
+      });
+
+      test("WishlistManager: Alternar agrega y quita índices de artículos", () => {
+        // Clear wishlist
+        localStorage.removeItem('cf_wishlist');
+        
+        assert(window.WishlistManager.isInWishlist(5) === false, "El artículo 5 no debe estar inicialmente en la lista de deseos");
+        
+        // Add
+        const added = window.WishlistManager.toggleItem(5);
+        assert(added === true, "Alternar el artículo debe devolver true al agregarlo");
+        assert(window.WishlistManager.isInWishlist(5) === true, "El artículo 5 debe estar ahora en la lista de deseos");
+        
+        // Remove
+        const removed = window.WishlistManager.toggleItem(5);
+        assert(removed === false, "Alternar el artículo debe devolver false al quitarlo");
+        assert(window.WishlistManager.isInWishlist(5) === false, "El artículo 5 debe haberse quitado");
+      });
+
+      test("AuthManager: La cuenta de prueba inicia sesión con las credenciales iniciales", () => {
+        const res = window.AuthManager.login("tester@example.com", "password123");
+        assert(res.success === true, "El inicio de sesión de prueba debe ser exitoso");
+        
+        const user = window.AuthManager.getCurrentUser();
+        assert(user !== null, "La sesión del usuario que inició sesión debe estar activa");
+        assert(user.email === "tester@example.com", "El correo del usuario debe coincidir con el de prueba");
+        
+        window.AuthManager.logout();
+        assert(window.AuthManager.getCurrentUser() === null, "La sesión cerrada debe quedar vacía");
+      });
+
+      // ----------------------------------------------------
+      // RUNNING TESTS AND PRINTING LOG
+      // ----------------------------------------------------
+      
+      tests.forEach(t => {
+        const card = document.createElement('div');
+        card.className = "test-card p-3";
+        
+        try {
+          t.fn();
+          passedCount++;
+          card.classList.add('test-pass');
+          card.innerHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <strong class="text-dark small">${t.name}</strong>
+              </div>
+              <span class="test-status status-pass small"><i class="fa-solid fa-circle-check"></i> Aprobada</span>
+            </div>
+          `;
+        } catch (err) {
+          failedCount++;
+          card.classList.add('test-fail');
+          card.innerHTML = `
+            <div>
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <strong class="text-dark small">${t.name}</strong>
+                <span class="test-status status-fail small"><i class="fa-solid fa-triangle-exclamation"></i> Fallida</span>
+              </div>
+              <div class="small text-danger border-top pt-2 mt-2 font-monospace">${err.message}</div>
+            </div>
+          `;
+          console.error(err);
+        }
+        resultsContainer.appendChild(card);
+      });
+
+      // Update aggregate badge
+      const totalBadge = document.getElementById('total-badge');
+      totalBadge.textContent = `${passedCount} aprobadas / ${failedCount} fallidas`;
+      if (failedCount > 0) {
+        totalBadge.className = "badge bg-danger-subtle text-danger";
+      } else {
+        totalBadge.className = "badge bg-success-subtle text-success";
+      }
+    });
+  </script>
+</body>
+</html>
