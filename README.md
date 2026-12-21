@@ -4,14 +4,14 @@
 
 # CommerceFlow
 
-**Tienda de tecnología premium con Vue 3 + Vite, backend Node.js y OLLAMA ANDRÉS local con Ollama.**
+Tienda online de tecnología y periféricos gaming desarrollada con Vue 3, Vite, Node.js e inteligencia artificial local mediante Ollama.
 
 [![Versión](https://img.shields.io/badge/versi%C3%B3n-1.0.0-6c63ff?style=for-the-badge)](CHANGELOG.md)
 [![Vue](https://img.shields.io/badge/Vue_3-4FC08D?style=for-the-badge&logo=vue.js&logoColor=white)](https://vuejs.org/)
 [![Vite](https://img.shields.io/badge/Vite_6-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vite.dev/)
 [![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white)](https://nodejs.org/)
 [![Ollama](https://img.shields.io/badge/Ollama-qwen2.5--3b-000000?style=for-the-badge)](https://ollama.com/)
-[![Licencia](https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge)](#licencia)
+
 
 [Documentación](docs/) · [Hoja de ruta](ROADMAP.md) · [Cambios](CHANGELOG.md)
 
@@ -251,13 +251,13 @@ Debe finalizar sin errores y generar `dist/index.html` y los recursos en `dist/a
 
 ## Licencia
 
-Distribuido bajo la **Licencia MIT**.
+Proyecto desarrollado con fines académicos y educativos. Se deben respetar las licencias de los recursos y dependencias utilizados.
 
 ---
 
 <div align="center">
 
-**Creado con ❤️ por [Self-Lakshh](https://github.com/Self-Lakshh)**
+
 
 ⭐ **¡Dale una estrella a este repositorio si te resultó útil!**
 
