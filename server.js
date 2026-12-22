@@ -19,7 +19,7 @@ const PORT = Number(process.env.PORT) || 8080;
 const OLLAMA_URL = (process.env.OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/+$/, '');
 // Modelo local solicitado para OLLAMA ANDRÉS. Se mantiene qwen2.5:3b (más ligero
 // y rápido que qwen2.5-coder:7b) salvo que se defina OLLAMA_MODEL.
-const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'ollama-andres:latest';
+const OLLAMA_MODEL = process.env.OLLAMA_MODEL || 'qwen-coder-andres:latest';
 const OLLAMA_TIMEOUT_MS = Number(process.env.OLLAMA_TIMEOUT_MS) || 45000;
 const OLLAMA_MAX_CONCURRENT = Number(process.env.OLLAMA_MAX_CONCURRENT) || 2;
 const MAX_BODY_BYTES = 2 * 1024 * 1024;

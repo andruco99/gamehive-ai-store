@@ -4,7 +4,7 @@ import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 
 const rootDir = path.dirname(fileURLToPath(import.meta.url));
-const apiTarget = process.env.VITE_API_TARGET || 'http://127.0.0.1:8080';
+const apiTarget = process.env.VITE_API_TARGET || 'http://127.0.0.1:8081';
 
 export default defineConfig({
   // La entrada de Vue vive en src/ para conservar las páginas HTML clásicas de la raíz

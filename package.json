@@ -4,11 +4,15 @@
   "description": "CommerceFlow: tienda de tecnología premium con Vue 3 + Vite, backend Node.js y OLLAMA ANDRÉS local con Ollama",
   "scripts": {
     "start": "node server.js",
-    "dev": "vite",
+    "server": "PORT=8081 node server.js",
+    "dev": "vite --port 8080 --strictPort",
+    "dev:8080": "vite --port 8080 --strictPort",
+    "dev:5173": "vite --port 5173",
     "dev:all": "node scripts/dev-all.js",
     "dev:api": "node server.js",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview --port 8080",
+    "preview:5173": "vite preview --port 5173"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^5.2.4",
@@ -18,5 +22,9 @@
     "pinia": "^2.3.1",
     "vue": "^3.5.48",
     "vue-router": "^4.6.5"
+  },
+  "allowScripts": {
+    "esbuild@0.25.12": true,
+    "vue-demi@0.14.10": true
   }
 }

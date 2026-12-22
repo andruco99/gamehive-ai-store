@@ -15,7 +15,7 @@ function httpError(status, message, extra) {
 function createOllamaClient(options) {
   const config = options || {};
   const baseUrl = String(config.baseUrl || 'http://127.0.0.1:11434').replace(/\/+$/, '');
-  const model = config.model || 'ollama-andres:latest';
+  const model = config.model || 'qwen-coder-andres:latest';
   const timeoutMs = Number(config.timeoutMs) || 45000;
   const maxConcurrent = Math.max(1, Number(config.maxConcurrent) || 2);
   const maxQueue = Math.max(0, Number(config.maxQueue) || 8);

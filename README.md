@@ -27,7 +27,7 @@ El proyecto mantiene **Node.js** como backend para:
 
 - Servir la aplicación Vue compilada (`dist/`) y los archivos legacy necesarios para pruebas.
 - Exponer la API de **OLLAMA ANDRÉS** con catálogo real, streaming NDJSON, caché, cola de concurrencia y manejo de errores.
-- Conectar con **Ollama** local usando el modelo **`ollama-andres:latest`**.
+- Conectar con **Ollama** local usando el modelo **`qwen-coder-andres:latest`**.
 
 > Las páginas HTML clásicas de la raíz y los módulos `src/js/*.js` se conservan para compatibilidad y para la suite de pruebas `tests/index.html`. El servidor entrega la SPA Vue en rutas como `/`, `/catalog.html`, `/product.html`, `/cart.html`, `/checkout.html`, `/auth.html` y `/dashboard.html`.
 
@@ -50,7 +50,7 @@ El proyecto mantiene **Node.js** como backend para:
 
 - Resuelve consultas de catálogo, precios, stock, comparaciones y recomendaciones por presupuesto, marca o categoría de forma **determinista e inmediata** usando el catálogo real. **No inventa productos ni precios.**
 - Mantiene contexto conversacional para preguntas de seguimiento (por ejemplo, cambiar el presupuesto o la categoría).
-- Usa **Ollama** (`ollama-andres:latest`) para preguntas generales y abiertas, con **streaming NDJSON**.
+- Usa **Ollama** (`qwen-coder-andres:latest`) para preguntas generales y abiertas, con **streaming NDJSON**.
 - Incluye caché de respuestas, deduplicación de solicitudes, cola de concurrencia, timeouts, cancelación y mensajes de error claros.
 - Widget Vue reutilizable con historial en `localStorage` (`cf_gaming_ai_history`), sugerencias, estados de carga, reintento y tarjetas de producto enlazadas.
 
@@ -91,18 +91,18 @@ E-Commerce-Website-main/
 
 - **Node.js 20 o superior** y `npm`.
 - **Ollama** instalado y en ejecución para las respuestas generales de OLLAMA ANDRÉS.
-- Modelo local **`ollama-andres:latest`**.
+- Modelo local **`qwen-coder-andres:latest`**.
 - Un navegador moderno.
 
 Verifica Ollama y descarga el modelo si aún no lo tienes:
 
 ```bash
 ollama serve
-ollama pull ollama-andres:latest
+ollama pull qwen-coder-andres:latest
 ollama list
 ```
 
-> El proyecto usa `ollama-andres:latest` como modelo por defecto (desarrollado sobre qwen2.5:3b). Las variables de entorno opcionales `HOST`, `PORT`, `OLLAMA_URL`, `OLLAMA_TIMEOUT_MS` y `OLLAMA_MAX_CONCURRENT` permiten ajustar la ejecución local sin cambiar el modelo.
+> El proyecto usa `qwen-coder-andres:latest` como modelo por defecto (desarrollado sobre qwen2.5:3b). Las variables de entorno opcionales `HOST`, `PORT`, `OLLAMA_URL`, `OLLAMA_TIMEOUT_MS` y `OLLAMA_MAX_CONCURRENT` permiten ajustar la ejecución local sin cambiar el modelo.
 
 ---
 
